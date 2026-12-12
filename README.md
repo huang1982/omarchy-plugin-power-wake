@@ -1,7 +1,8 @@
 # Power & Wake (huang.power)
 
 > **中文速览**：状态栏小部件。左键打开卡片切换电源模式（省电 / 平衡 / 性能）
-> 并设置 RTC 唤醒闹钟，右键循环电源模式。闹钟需要一个一次性的 root 助手：
+> 并设置 RTC 唤醒闹钟（分钟/小时可切，预设 30 分 / 1 时 / 4 时 / 8 时），右键
+> 循环电源模式。闹钟需要一个一次性的 root 助手：
 > `sudo ~/.config/omarchy/plugins/huang.power/install.sh`（装
 > `/usr/local/bin/omarchy-wake-alarm` + 一条 polkit 规则，让当前活动会话免密
 > 调用）。不装助手也能切换电源模式，只是设闹钟会失败。睡眠/唤醒的完整排查
@@ -31,7 +32,10 @@ still switches power profiles, but setting an alarm fails.
 
 - Left click the bar glyph: open the card.
 - Right click: cycle power profile.
-- Pick a preset (15/30/60/120 min) or type minutes and press Set.
+- Pick a preset (30 min / 1 h / 4 h / 8 h) or type an amount and press Set.
+- The 分 / 时 buttons switch the field between minutes and hours, so an
+  overnight alarm is `8` + 时 instead of `480`. Minutes stay the canonical
+  unit internally (hours allow 1–168, i.e. up to 7 days).
 - Cancel alarm clears the RTC wake time.
 
 The bar glyph is a leaf (power saver), a power symbol (balanced) or a bolt

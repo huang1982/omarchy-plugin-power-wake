@@ -5,7 +5,7 @@
   "profile.balanced": "平衡",
   "profile.performance": "性能",
   "wake": "定时唤醒",
-  "wake.in": "多少分钟后",
+  "wake.in": "多久后",
   "wake.unit": "分",
   "wake.set": "设定",
   "wake.setAndSleep": "设好闹钟并挂起",
@@ -18,11 +18,19 @@
     "one": "还剩 %1 分钟",
     "other": "还剩 %1 分钟"
   },
-  "wake.invalid": "请输入 1–10080 分钟",
+  "wake.invalid": "请输入 1–%1 %2",
   "wake.setting": "正在设定闹钟…",
   "wake.failed": "设定失败，请先运行一次 install.sh 安装免密助手。",
   "wake.noRtcWake": "RTC 唤醒未开启，已取消挂起。",
   "wake.cleared": "已取消闹钟",
   "wake.clearing": "正在取消…",
-  "tooltip": "%1 · %2"
+  "tooltip": "%1 · %2",
+  "wake.unitHours": "时",
+  "wake.minutesShort": "%1 分",
+  "wake.hoursShort": "%1 小时",
+  "wake.leftHours": {
+    "one": "还剩 %1 小时",
+    "other": "还剩 %1 小时"
+  },
+  "wake.leftHoursMinutes": "还剩 %1 小时 %2 分钟"
 }

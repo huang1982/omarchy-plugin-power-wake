@@ -17,6 +17,7 @@ BarWidget {
   property string profile: "balanced"
   property string alarmEpoch: ""
   property int wakeMinutes: 30
+  property bool wakeInHours: false
   property bool popupOpen: false
   property bool alarmBusy: false
   property bool alarmFailed: false
@@ -52,10 +53,20 @@ BarWidget {
     return d.toLocaleTimeString(Qt.locale(Commons.I18n.formatLocale), "HH:mm")
   }
 
+  function leftText() {
+    var m = minutesLeft()
+    if (m >= 60) {
+      var h = Math.floor(m / 60)
+      var rest = m % 60
+      if (rest === 0) return strings.tn("wake.leftHours", h).arg(h)
+      return strings.t("wake.leftHoursMinutes").arg(h).arg(rest)
+    }
+    return strings.tn("wake.left", m).arg(m)
+  }
+
   function alarmText() {
     if (!alarmSet) return strings.t("wake.none")
-    return strings.t("wake.at").arg(alarmClock()) + " · "
-      + strings.tn("wake.left", minutesLeft()).arg(Commons.I18n.formatNumber(minutesLeft()))
+    return strings.t("wake.at").arg(alarmClock()) + " · " + leftText()
   }
 
   function refreshProfile() {
@@ -83,23 +94,58 @@ BarWidget {
       : root.profile === "balanced" ? "performance" : "power-saver")
   }
 
-  function acceptMinutes(value) {
+  function unitMax() {
+    return root.wakeInHours ? 168 : 10080
+  }
+
+  function unitLabel() {
+    return root.wakeInHours ? strings.t("wake.unitHours") : strings.t("wake.unit")
+  }
+
+  // The field holds an amount in the selected unit; minutes stay canonical.
+  function syncField() {
+    var m = root.wakeMinutes
+    minutesField.text = String(root.wakeInHours ? Math.max(1, Math.round(m / 60)) : m)
+  }
+
+  function setUnit(hours) {
+    root.wakeInHours = hours === true
+    root.message = ""
+    root.alarmFailed = false
+    syncField()
+  }
+
+  function presetLabel(minutes) {
+    return (minutes >= 60 && minutes % 60 === 0)
+      ? strings.t("wake.hoursShort").arg(minutes / 60)
+      : strings.t("wake.minutesShort").arg(minutes)
+  }
+
+  function setPreset(minutes) {
+    if (root.alarmBusy) return
+    root.wakeMinutes = minutes
+    root.message = ""
+    root.alarmFailed = false
+    syncField()
+    root.applyAlarm(minutes, false)
+  }
+
+  function acceptAmount(value) {
     var n = Math.round(Number(value))
-    if (!(n >= 1 && n <= 10080)) {
-      root.message = strings.t("wake.invalid")
+    if (!(n >= 1 && n <= root.unitMax())) {
+      root.message = strings.t("wake.invalid").arg(root.unitMax()).arg(unitLabel())
       root.alarmFailed = true
       return -1
     }
-    root.wakeMinutes = n
-    minutesField.text = String(n)
+    root.wakeMinutes = root.wakeInHours ? n * 60 : n
     root.message = ""
     root.alarmFailed = false
-    return n
+    return root.wakeMinutes
   }
 
   function setAlarm(value, thenSuspend) {
     if (root.alarmBusy) return
-    var n = acceptMinutes(value)
+    var n = acceptAmount(value)
     if (n < 0) return
     if (thenSuspend === true) {
       // Refuse to suspend unless the RTC can actually wake the machine again.
@@ -292,7 +338,7 @@ BarWidget {
       if (!open) return
       root.message = ""
       root.alarmFailed = false
-      minutesField.text = String(root.wakeMinutes)
+      root.syncField()
       root.refresh()
     }
 
@@ -377,21 +423,30 @@ BarWidget {
 
         TextField {
           id: minutesField
-          width: Style.space(64)
+          width: Style.space(52)
           text: String(root.wakeMinutes)
-          validator: IntValidator { bottom: 1; top: 10080 }
+          validator: IntValidator { bottom: 1; top: root.unitMax() }
           inputMethodHints: Qt.ImhDigitsOnly
           horizontalAlignment: Qt.AlignHCenter
           onAccepted: root.setAlarm(minutesField.text)
         }
 
-        Text {
-          anchors.verticalCenter: parent.verticalCenter
-          textFormat: Text.PlainText
+        Button {
           text: strings.t("wake.unit")
-          color: Commons.Color.popups.text
-          font.family: Style.font.family
-          font.pixelSize: Style.font.body
+          selected: !root.wakeInHours
+          bordered: true
+          fontSize: Style.font.bodySmall
+          horizontalPadding: Style.space(4)
+          onClicked: root.setUnit(false)
+        }
+
+        Button {
+          text: strings.t("wake.unitHours")
+          selected: root.wakeInHours
+          bordered: true
+          fontSize: Style.font.bodySmall
+          horizontalPadding: Style.space(4)
+          onClicked: root.setUnit(true)
         }
 
         Button {
@@ -407,16 +462,16 @@ BarWidget {
         spacing: Style.space(6)
 
         Repeater {
-          model: [15, 30, 60, 120]
+          model: [30, 60, 240, 480]
           delegate: Button {
             required property int modelData
             width: (parent.width - parent.spacing * 3) / 4
-            text: String(modelData)
+            text: root.presetLabel(modelData)
             bordered: true
             fontSize: Style.font.bodySmall
             horizontalPadding: Style.space(6)
             enabled: !root.alarmBusy
-            onClicked: root.setAlarm(modelData)
+            onClicked: root.setPreset(modelData)
           }
         }
       }

@@ -18,11 +18,19 @@
     "one": "%1 minute left",
     "other": "%1 minutes left"
   },
-  "wake.invalid": "Enter 1–10080 minutes",
+  "wake.invalid": "Enter 1–%1 %2",
   "wake.setting": "Setting alarm…",
   "wake.failed": "Setting failed. Run install.sh once to add the passwordless helper.",
   "wake.noRtcWake": "RTC wake is disabled, so suspend was cancelled.",
   "wake.cleared": "Alarm cleared",
   "wake.clearing": "Clearing…",
-  "tooltip": "%1 · %2"
+  "tooltip": "%1 · %2",
+  "wake.unitHours": "h",
+  "wake.minutesShort": "%1 min",
+  "wake.hoursShort": "%1 h",
+  "wake.leftHours": {
+    "one": "%1 hour left",
+    "other": "%1 hours left"
+  },
+  "wake.leftHoursMinutes": "%1 h %2 min left"
 }
