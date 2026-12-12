@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "id": "huang.power",
+  "name": "Power & Wake",
+  "version": "1.0.0",
+  "author": "huang",
+  "description": "Switch the power profile and set an RTC wake alarm from the bar",
+  "kinds": [
+    "bar-widget"
+  ],
+  "entryPoints": {
+    "barWidget": "BarWidget.qml"
+  },
+  "barWidget": {
+    "displayName": "Power & Wake",
+    "description": "Power profile and timed RTC wake alarm",
+    "category": "System",
+    "allowMultiple": false,
+    "defaultSection": "right"
+  }
+}

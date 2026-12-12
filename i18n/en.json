@@ -1,0 +1,28 @@
+{
+  "title": "Power & wake",
+  "profile": "Power profile",
+  "profile.power-saver": "Power saver",
+  "profile.balanced": "Balanced",
+  "profile.performance": "Performance",
+  "wake": "Wake alarm",
+  "wake.in": "Wake in",
+  "wake.unit": "min",
+  "wake.set": "Set",
+  "wake.setAndSleep": "Set alarm & suspend",
+  "wake.suspending": "Suspending…",
+  "wake.suspendFailed": "Alarm set, but suspend was refused.",
+  "wake.cancel": "Cancel alarm",
+  "wake.none": "No alarm set",
+  "wake.at": "Wake at %1",
+  "wake.left": {
+    "one": "%1 minute left",
+    "other": "%1 minutes left"
+  },
+  "wake.invalid": "Enter 1–10080 minutes",
+  "wake.setting": "Setting alarm…",
+  "wake.failed": "Setting failed. Run install.sh once to add the passwordless helper.",
+  "wake.noRtcWake": "RTC wake is disabled, so suspend was cancelled.",
+  "wake.cleared": "Alarm cleared",
+  "wake.clearing": "Clearing…",
+  "tooltip": "%1 · %2"
+}
